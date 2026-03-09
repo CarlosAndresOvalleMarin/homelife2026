@@ -1,0 +1,2802 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo Premium | Equipos Médicos Certificados INVIMA - HomeLife</title>
+    <meta name="description" content="Explora nuestro catálogo de equipos médicos certificados INVIMA. Tecnología de precisión para tu salud. Envío gratis en Colombia.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="icon" type="image/png" href="assets/images/logo/favicon.png">
+
+    <style>
+        :root {
+            --deep-space: #050a14;
+            --navy-900: #0a1628;
+            --navy-800: #0f1f35;
+            --navy-700: #152a45;
+            --cyan-400: #00d9d9;
+            --cyan-500: #01c5c4;
+            --cyan-600: #00a8a8;
+            --cyan-glow: rgba(1, 197, 196, 0.4);
+            --glass-bg: rgba(15, 31, 53, 0.65);
+            --glass-border: rgba(0, 217, 217, 0.08);
+            --glass-border-strong: rgba(0, 217, 217, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: rgba(255, 255, 255, 0.7);
+            --text-muted: rgba(255, 255, 255, 0.45);
+            --success: #00d084;
+            --warning: #ffa726;
+            --error: #ff5252;
+            --radius-sm: 6px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-smooth: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--deep-space);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* ============================================
+           SOPHISTICATED BACKGROUND SYSTEM
+        ============================================ */
+        .ambient-background {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .gradient-mesh {
+            position: absolute;
+            inset: 0;
+            background: 
+                radial-gradient(ellipse 80% 50% at 20% 40%, rgba(0, 217, 217, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse 60% 40% at 80% 60%, rgba(1, 197, 196, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse 50% 30% at 50% 100%, rgba(0, 217, 217, 0.04) 0%, transparent 50%);
+            animation: meshPulse 20s ease-in-out infinite;
+        }
+
+        @keyframes meshPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+
+        .noise-overlay {
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+        }
+
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(60px);
+            opacity: 0.4;
+            animation: floatOrb 25s infinite ease-in-out;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--cyan-500) 0%, transparent 70%);
+            top: -10%;
+            right: -5%;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 217, 217, 0.6) 0%, transparent 70%);
+            bottom: 20%;
+            left: -10%;
+            animation-delay: -8s;
+        }
+
+        .orb-3 {
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(1, 197, 196, 0.5) 0%, transparent 70%);
+            top: 60%;
+            right: 20%;
+            animation-delay: -16s;
+        }
+
+        @keyframes floatOrb {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -30px) scale(1.1); }
+            50% { transform: translate(-20px, 20px) scale(0.95); }
+            75% { transform: translate(20px, 10px) scale(1.05); }
+        }
+
+        /* Grid Lines */
+        .grid-lines {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(0, 217, 217, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 217, 217, 0.03) 1px, transparent 1px);
+            background-size: 100px 100px;
+            mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+        }
+
+        /* ============================================
+           HEADER - GLASSMORPHISM PREMIUM
+        ============================================ */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all var(--transition-smooth);
+        }
+
+        .header-top {
+            background: rgba(5, 10, 20, 0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 12px 0;
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            position: relative;
+        }
+
+        .brand-icon svg {
+            width: 100%;
+            height: 100%;
+            color: var(--cyan-400);
+            filter: drop-shadow(0 0 20px rgba(0, 217, 217, 0.5));
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, var(--cyan-400) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+        }
+
+        .brand-tagline {
+            font-size: 0.65rem;
+            color: var(--cyan-500);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        /* Search Bar - Premium */
+        .search-wrapper {
+            flex: 1;
+            max-width: 500px;
+            position: relative;
+        }
+
+        .search-bar {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 100px;
+            padding: 4px;
+            transition: all var(--transition-fast);
+        }
+
+        .search-bar:focus-within {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--cyan-500);
+            box-shadow: 0 0 0 3px rgba(0, 217, 217, 0.1), 0 0 20px rgba(0, 217, 217, 0.2);
+        }
+
+        .search-input {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 10px 16px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .search-btn {
+            width: 36px;
+            height: 36px;
+            background: var(--cyan-500);
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--deep-space);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .search-btn:hover {
+            background: var(--cyan-400);
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(0, 217, 217, 0.4);
+        }
+
+        /* Header Actions */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background: rgba(0, 217, 217, 0.1);
+            border-color: rgba(0, 217, 217, 0.3);
+            color: var(--cyan-400);
+            transform: translateY(-2px);
+        }
+
+        .icon-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            background: var(--cyan-500);
+            color: var(--deep-space);
+            font-size: 0.7rem;
+            font-weight: 800;
+            border-radius: 9px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 10px rgba(0, 217, 217, 0.5);
+        }
+
+        /* Language Selector */
+        .lang-selector {
+            position: relative;
+        }
+
+        .lang-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .lang-btn:hover {
+            background: rgba(0, 217, 217, 0.1);
+            border-color: rgba(0, 217, 217, 0.3);
+            color: var(--cyan-400);
+        }
+
+        .lang-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            min-width: 160px;
+            background: rgba(10, 22, 40, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border-strong);
+            border-radius: var(--radius-md);
+            padding: 8px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all var(--transition-fast);
+            z-index: 1001;
+        }
+
+        .lang-dropdown.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .lang-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .lang-option:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+        }
+
+        .lang-option.active {
+            background: rgba(0, 217, 217, 0.15);
+            color: var(--cyan-400);
+        }
+
+        /* Navigation */
+        .main-nav {
+            background: rgba(5, 10, 20, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 16px 20px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            position: relative;
+            transition: all var(--transition-fast);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 20px;
+            right: 20px;
+            height: 2px;
+            background: var(--cyan-400);
+            transform: scaleX(0);
+            transition: transform var(--transition-fast);
+            box-shadow: 0 0 10px var(--cyan-glow);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-link.active::after {
+            transform: scaleX(1);
+        }
+
+        .nav-link svg {
+            width: 18px;
+            height: 18px;
+            opacity: 0.6;
+        }
+
+        .nav-meta {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .trust-badge svg {
+            width: 14px;
+            height: 14px;
+            color: var(--cyan-500);
+        }
+
+        .cta-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--cyan-600) 100%);
+            color: var(--deep-space);
+            font-size: 0.85rem;
+            font-weight: 700;
+            border-radius: 100px;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            box-shadow: 0 4px 15px rgba(0, 217, 217, 0.3);
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 217, 217, 0.4);
+        }
+
+        /* ============================================
+           BREADCRUMB - ELEGANT
+        ============================================ */
+        .breadcrumb-section {
+            position: relative;
+            z-index: 1;
+            padding: 120px 0 40px;
+            background: linear-gradient(180deg, rgba(5,10,20,0.9) 0%, transparent 100%);
+        }
+
+        .breadcrumb-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.85rem;
+        }
+
+        .breadcrumb a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .breadcrumb a:hover {
+            color: var(--cyan-400);
+        }
+
+        .breadcrumb-separator {
+            color: var(--text-muted);
+            opacity: 0.5;
+        }
+
+        .breadcrumb-current {
+            color: var(--cyan-400);
+            font-weight: 600;
+        }
+
+        /* ============================================
+           MAIN LAYOUT - ASYMMETRIC GRID
+        ============================================ */
+        .catalog-section {
+            position: relative;
+            z-index: 1;
+            padding: 20px 0 100px;
+        }
+
+        .catalog-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 40px;
+        }
+
+        /* ============================================
+           SIDEBAR - FLOATING GLASS PANEL
+        ============================================ */
+        .sidebar {
+            position: sticky;
+            top: 140px;
+            height: fit-content;
+        }
+
+        .filters-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px) saturate(180%);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            padding: 28px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .panel-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .panel-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-title svg {
+            width: 20px;
+            height: 20px;
+            color: var(--cyan-400);
+        }
+
+        .filter-group {
+            margin-bottom: 28px;
+        }
+
+        .filter-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .filter-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .filter-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, rgba(255,255,255,0.1) 0%, transparent 100%);
+        }
+
+        /* Custom Checkbox */
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .checkbox-item:hover {
+            color: var(--cyan-400);
+        }
+
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+
+        .checkbox-item:hover .custom-checkbox {
+            border-color: var(--cyan-400);
+        }
+
+        .custom-checkbox.checked {
+            background: var(--cyan-500);
+            border-color: var(--cyan-500);
+            box-shadow: 0 0 10px rgba(0, 217, 217, 0.3);
+        }
+
+        .custom-checkbox.checked::after {
+            content: '';
+            width: 6px;
+            height: 10px;
+            border: solid var(--deep-space);
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            margin-bottom: 2px;
+        }
+
+        .checkbox-text {
+            flex: 1;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            transition: color var(--transition-fast);
+        }
+
+        .checkbox-item:hover .checkbox-text {
+            color: var(--text-primary);
+        }
+
+        .checkbox-count {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2px 8px;
+            border-radius: 100px;
+            font-weight: 600;
+        }
+
+        /* Price Range */
+        .price-inputs {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .price-field {
+            flex: 1;
+            position: relative;
+        }
+
+        .price-field span {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .price-input {
+            width: 100%;
+            padding: 12px 12px 12px 28px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            outline: none;
+            transition: all var(--transition-fast);
+        }
+
+        .price-input:focus {
+            border-color: var(--cyan-500);
+            background: rgba(255, 255, 255, 0.06);
+            box-shadow: 0 0 0 3px rgba(0, 217, 217, 0.1);
+        }
+
+        .price-separator {
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .apply-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--cyan-600) 100%);
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--deep-space);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 217, 217, 0.3);
+        }
+
+        .clear-filters {
+            width: 100%;
+            padding: 12px;
+            margin-top: 12px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .clear-filters:hover {
+            border-color: var(--error);
+            color: var(--error);
+            background: rgba(255, 82, 82, 0.05);
+        }
+
+        /* Scrollable filter list */
+        .filter-scroll {
+            max-height: 200px;
+            overflow-y: auto;
+            padding-right: 8px;
+            margin-right: -8px;
+        }
+
+        .filter-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .filter-scroll::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 2px;
+        }
+
+        .filter-scroll::-webkit-scrollbar-thumb {
+            background: var(--cyan-500);
+            border-radius: 2px;
+        }
+
+        /* ============================================
+           MAIN CONTENT - TOOLBAR
+        ============================================ */
+        .main-content {
+            min-width: 0;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            padding: 20px 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .toolbar-info h1 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 4px;
+            letter-spacing: -0.02em;
+        }
+
+        .toolbar-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .toolbar-info p span {
+            color: var(--cyan-400);
+            font-weight: 700;
+        }
+
+        .toolbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .mobile-filter-btn {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .mobile-filter-btn:hover {
+            background: rgba(0, 217, 217, 0.1);
+            border-color: var(--cyan-500);
+            color: var(--cyan-400);
+        }
+
+        .sort-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sort-wrapper label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .custom-select {
+            position: relative;
+        }
+
+        .sort-select {
+            appearance: none;
+            padding: 10px 40px 10px 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--text-primary);
+            font-size: 0.9rem;
+            cursor: pointer;
+            outline: none;
+            transition: all var(--transition-fast);
+            min-width: 180px;
+        }
+
+        .sort-select:hover,
+        .sort-select:focus {
+            border-color: var(--cyan-500);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .custom-select::after {
+            content: '';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 5px solid var(--cyan-400);
+            pointer-events: none;
+        }
+
+        /* ============================================
+           PRODUCTS GRID - PREMIUM CARDS
+        ============================================ */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            transition: all var(--transition-smooth);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(0, 217, 217, 0.06), transparent 40%);
+            opacity: 0;
+            transition: opacity var(--transition-smooth);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--glass-border-strong);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(0, 217, 217, 0.1),
+                0 0 30px rgba(0, 217, 217, 0.1);
+        }
+
+        .card-badges {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            right: 16px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .badge-discount {
+            background: linear-gradient(135deg, #ff5252 0%, #d32f2f 100%);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            box-shadow: 0 4px 15px rgba(255, 82, 82, 0.3);
+        }
+
+        .badge-new {
+            background: linear-gradient(135deg, var(--cyan-400) 0%, var(--cyan-600) 100%);
+            color: var(--deep-space);
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(0, 217, 217, 0.3);
+        }
+
+        .card-image-wrapper {
+            position: relative;
+            padding: 32px;
+            background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            aspect-ratio: 4/3;
+            overflow: hidden;
+        }
+
+        .card-image {
+            max-width: 80%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 30px rgba(0,0,0,0.5));
+            transition: all var(--transition-smooth);
+        }
+
+        .product-card:hover .card-image {
+            transform: scale(1.08) translateY(-5px);
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6));
+        }
+
+        .quick-actions {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            display: flex;
+            gap: 8px;
+            opacity: 0;
+            transition: all var(--transition-smooth);
+            z-index: 10;
+        }
+
+        .product-card:hover .quick-actions {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .quick-btn {
+            width: 40px;
+            height: 40px;
+            background: rgba(10, 22, 40, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border-strong);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .quick-btn:hover {
+            background: var(--cyan-500);
+            border-color: var(--cyan-400);
+            color: var(--deep-space);
+            transform: scale(1.1);
+        }
+
+        .card-content {
+            padding: 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-category {
+            font-size: 0.75rem;
+            color: var(--cyan-400);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.4;
+            margin-bottom: 12px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            color: var(--text-primary);
+        }
+
+        .card-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 2px;
+        }
+
+        .star {
+            color: #ffc107;
+            font-size: 0.9rem;
+        }
+
+        .star.empty {
+            color: rgba(255, 255, 255, 0.1);
+        }
+
+        .rating-count {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .card-price {
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .price-row {
+            display: flex;
+            align-items: baseline;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .price-original {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            text-decoration: line-through;
+        }
+
+        .price-current {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--cyan-400);
+            letter-spacing: -0.02em;
+        }
+
+        .price-savings {
+            font-size: 0.8rem;
+            color: var(--success);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--cyan-600) 100%);
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--deep-space);
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-to-cart:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 217, 217, 0.4);
+        }
+
+        .add-to-cart svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 40px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-xl);
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            color: var(--text-muted);
+            opacity: 0.3;
+            margin-bottom: 24px;
+        }
+
+        .empty-state h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: var(--text-primary);
+        }
+
+        .empty-state p {
+            color: var(--text-muted);
+        }
+
+        /* ============================================
+           PAGINATION - MODERN
+        ============================================ */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-top: 48px;
+        }
+
+        .page-btn {
+            min-width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .page-btn:hover:not(:disabled):not(.active) {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: var(--cyan-500);
+            color: var(--cyan-400);
+            transform: translateY(-2px);
+        }
+
+        .page-btn.active {
+            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--cyan-600) 100%);
+            border-color: transparent;
+            color: var(--deep-space);
+            box-shadow: 0 4px 15px rgba(0, 217, 217, 0.3);
+        }
+
+        .page-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* ============================================
+           CART MODAL - PREMIUM
+        ============================================ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 10, 20, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-container {
+            background: var(--navy-800);
+            border: 1px solid var(--glass-border-strong);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 520px;
+            max-height: 85vh;
+            overflow: hidden;
+            transform: scale(0.95) translateY(20px);
+            transition: all var(--transition-smooth);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-overlay.active .modal-container {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .modal-header h2 {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-close {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .modal-close:hover {
+            background: rgba(255, 82, 82, 0.1);
+            border-color: rgba(255, 82, 82, 0.3);
+            color: var(--error);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+            max-height: calc(85vh - 200px);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-lg);
+            margin-bottom: 12px;
+            transition: all var(--transition-fast);
+        }
+
+        .cart-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .cart-item-image {
+            width: 70px;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cart-item-image img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .cart-item-price {
+            color: var(--cyan-400);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-sm);
+            padding: 4px;
+        }
+
+        .qty-btn {
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all var(--transition-fast);
+        }
+
+        .qty-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+        }
+
+        .qty-value {
+            min-width: 24px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .remove-btn {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 82, 82, 0.1);
+            border: 1px solid rgba(255, 82, 82, 0.2);
+            border-radius: var(--radius-sm);
+            color: var(--error);
+            cursor: pointer;
+            margin-left: auto;
+            transition: all var(--transition-fast);
+        }
+
+        .remove-btn:hover {
+            background: rgba(255, 82, 82, 0.2);
+            transform: scale(1.1);
+        }
+
+        .cart-summary {
+            padding: 24px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .summary-row.total {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 12px;
+        }
+
+        .summary-row.total span:last-child {
+            color: var(--cyan-400);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 16px;
+            margin-top: 16px;
+            background: linear-gradient(135deg, var(--cyan-500) 0%, var(--cyan-600) 100%);
+            border: none;
+            border-radius: var(--radius-md);
+            color: var(--deep-space);
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 217, 217, 0.4);
+        }
+
+        /* ============================================
+           MOBILE FILTER DRAWER
+        ============================================ */
+        .drawer-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 10, 20, 0.8);
+            backdrop-filter: blur(4px);
+            z-index: 1500;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-smooth);
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .filter-drawer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 320px;
+            height: 100vh;
+            background: var(--navy-800);
+            z-index: 1600;
+            transform: translateX(-100%);
+            transition: transform var(--transition-smooth);
+            overflow-y: auto;
+            border-right: 1px solid var(--glass-border);
+        }
+
+        .filter-drawer.active {
+            transform: translateX(0);
+        }
+
+        .drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 24px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            position: sticky;
+            top: 0;
+            background: var(--navy-800);
+            z-index: 10;
+        }
+
+        .drawer-header h3 {
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .drawer-close {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-md);
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+
+        .drawer-content {
+            padding: 24px;
+        }
+
+        /* ============================================
+           FOOTER - PREMIUM
+        ============================================ */
+        .site-footer {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, transparent 0%, rgba(5, 10, 20, 0.8) 100%);
+            border-top: 1px solid var(--glass-border);
+            margin-top: 100px;
+            padding: 80px 0 40px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 60px;
+        }
+
+        .footer-brand {
+            max-width: 320px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .footer-logo svg {
+            width: 40px;
+            height: 40px;
+            color: var(--cyan-400);
+        }
+
+        .footer-logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff 0%, var(--cyan-400) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .footer-certs {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .cert-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-sm);
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .cert-badge svg {
+            width: 14px;
+            height: 14px;
+            color: var(--cyan-500);
+        }
+
+        .footer-title {
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .footer-link:hover {
+            color: var(--cyan-400);
+            transform: translateX(4px);
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .footer-contact-item svg {
+            width: 18px;
+            height: 18px;
+            color: var(--cyan-500);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-contact-item a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-contact-item a:hover {
+            color: var(--cyan-400);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 60px auto 0;
+            padding: 24px 32px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer-legal {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-legal a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .footer-legal a:hover {
+            color: var(--cyan-400);
+        }
+
+        /* ============================================
+           RESPONSIVE DESIGN
+        ============================================ */
+        @media (max-width: 1200px) {
+            .catalog-container {
+                grid-template-columns: 260px 1fr;
+                gap: 32px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            }
+        }
+
+        @media (max-width: 992px) {
+            .header-container {
+                padding: 0 20px;
+            }
+            
+            .search-wrapper {
+                display: none;
+            }
+            
+            .catalog-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .sidebar {
+                display: none;
+            }
+            
+            .mobile-filter-btn {
+                display: flex;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav {
+                display: none;
+            }
+            
+            .breadcrumb-section {
+                padding-top: 100px;
+            }
+            
+            .toolbar {
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            
+            .toolbar-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 16px;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-brand {
+                max-width: 100%;
+            }
+            
+            .footer-certs {
+                justify-content: center;
+            }
+            
+            .footer-bottom {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-actions {
+                gap: 4px;
+            }
+            
+            .icon-btn {
+                width: 36px;
+                height: 36px;
+            }
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--deep-space);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--navy-700);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--cyan-600);
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient Background -->
+    <div class="ambient-background">
+        <div class="gradient-mesh"></div>
+        <div class="noise-overlay"></div>
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+        <div class="grid-lines"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="header-top">
+            <div class="header-container">
+                <a href="index.html" class="brand">
+                    <div class="brand-icon">
+                        <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+                            <path d="M20,20 L20,80 M20,50 L80,50 M80,20 L80,80"/>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">HomeLife</span>
+                        <span class="brand-tagline">Best For Your Life</span>
+                    </div>
+                </a>
+
+                <div class="search-wrapper">
+                    <div class="search-bar">
+                        <input type="text" class="search-input" placeholder="Buscar equipos médicos..." id="searchInput">
+                        <button class="search-btn" onclick="performSearch()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.35-4.35"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="header-actions">
+                    <div class="lang-selector">
+                        <button class="lang-btn" onclick="toggleLang()">
+                            <img src="https://flagcdn.com/w20/co.png" alt="ES" style="width: 20px; height: 14px; border-radius: 2px;">
+                            <span>ES</span>
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="6 9 12 15 18 9"/>
+                            </svg>
+                        </button>
+                        <div class="lang-dropdown" id="langDropdown">
+                            <div class="lang-option active">
+                                <img src="https://flagcdn.com/w20/co.png" alt="ES" style="width: 20px; height: 14px; border-radius: 2px;">
+                                <span>Español</span>
+                            </div>
+                            <div class="lang-option">
+                                <img src="https://flagcdn.com/w20/us.png" alt="EN" style="width: 20px; height: 14px; border-radius: 2px;">
+                                <span>English</span>
+                            </div>
+                            <div class="lang-option">
+                                <img src="https://flagcdn.com/w20/br.png" alt="PT" style="width: 20px; height: 14px; border-radius: 2px;">
+                                <span>Português</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="icon-btn" title="Mi Cuenta">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </button>
+
+                    <button class="icon-btn" title="Favoritos">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                        </svg>
+                    </button>
+
+                    <button class="icon-btn" onclick="Cart.open()" title="Carrito">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        <span class="badge" id="cartCount">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <nav class="main-nav">
+            <div class="nav-container">
+                <div class="nav-links">
+                    <a href="index.html" class="nav-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                        </svg>
+                        Inicio
+                    </a>
+                    <a href="productos.html" class="nav-link active">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="7" width="20" height="14" rx="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                        Productos
+                    </a>
+                    <a href="nosotros.html" class="nav-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                        </svg>
+                        Nosotros
+                    </a>
+                    <a href="distribuidores.html" class="nav-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                            <rect x="8" y="2" width="8" height="4" rx="1"/>
+                        </svg>
+                        Distribuidores
+                    </a>
+                    <a href="blog.html" class="nav-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/>
+                            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+                        </svg>
+                        Blog
+                    </a>
+                    <a href="contacto.html" class="nav-link">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Contacto
+                    </a>
+                </div>
+
+                <div class="nav-meta">
+                    <div class="trust-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        INVIMA Certified
+                    </div>
+                    <a href="contacto.html" class="cta-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                        Cotizar
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb -->
+    <section class="breadcrumb-section">
+        <div class="breadcrumb-container">
+            <nav class="breadcrumb">
+                <a href="index.html">Inicio</a>
+                <span class="breadcrumb-separator">/</span>
+                <span class="breadcrumb-current">Catálogo de Productos</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- Main Catalog -->
+    <section class="catalog-section">
+        <div class="catalog-container">
+            <!-- Sidebar Filters -->
+            <aside class="sidebar">
+                <div class="filters-panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                            </svg>
+                            Filtros
+                        </h3>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-label">Categorías</div>
+                        <div class="filter-scroll" id="categoriesList">
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox checked"></div>
+                                <span class="checkbox-text">Todas las categorías</span>
+                                <span class="checkbox-count">48</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox"></div>
+                                <span class="checkbox-text">Tensiómetros</span>
+                                <span class="checkbox-count">12</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox"></div>
+                                <span class="checkbox-text">Oxímetros</span>
+                                <span class="checkbox-count">8</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox"></div>
+                                <span class="checkbox-text">Nebulizadores</span>
+                                <span class="checkbox-count">6</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox"></div>
+                                <span class="checkbox-text">Termómetros</span>
+                                <span class="checkbox-count">10</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox"></div>
+                                <span class="checkbox-text">Glucómetros</span>
+                                <span class="checkbox-count">7</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox"></div>
+                                <span class="checkbox-text">Básculas</span>
+                                <span class="checkbox-count">5</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-label">Rango de Precio</div>
+                        <div class="price-inputs">
+                            <div class="price-field">
+                                <span>$</span>
+                                <input type="number" class="price-input" placeholder="Min" id="priceMin">
+                            </div>
+                            <span class="price-separator">-</span>
+                            <div class="price-field">
+                                <span>$</span>
+                                <input type="number" class="price-input" placeholder="Max" id="priceMax">
+                            </div>
+                        </div>
+                        <button class="apply-btn" onclick="applyPriceFilter()">Aplicar Filtro</button>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-label">Condición</div>
+                        <label class="checkbox-item">
+                            <div class="custom-checkbox"></div>
+                            <span class="checkbox-text">Nuevos</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="custom-checkbox"></div>
+                            <span class="checkbox-text">Con Descuento</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <div class="custom-checkbox"></div>
+                            span class="checkbox-text">En Stock</span>
+                        </label>
+                    </div>
+
+                    <div class="filter-group">
+                        <div class="filter-label">Marcas</div>
+                        <div class="filter-scroll">
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox"></div>
+                                <span class="checkbox-text">Omron</span>
+                                <span class="checkbox-count">15</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox"></div>
+                                <span class="checkbox-text">Beurer</span>
+                                <span class="checkbox-count">12</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox"></div>
+                                <span class="checkbox-text">Rossmax</span>
+                                <span class="checkbox-count">8</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox"></div>
+                                <span class="checkbox-text">Microlife</span>
+                                <span class="checkbox-count">6</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <div class="custom-checkbox"></div>
+                                <span class="checkbox-text">Yuwell</span>
+                                <span class="checkbox-count">7</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button class="clear-filters" onclick="clearAllFilters()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                        </svg>
+                        Limpiar Filtros
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="toolbar">
+                    <div class="toolbar-info">
+                        <h1>Equipos Médicos</h1>
+                        <p>Mostrando <span id="productCount">12</span> productos certificados INVIMA</p>
+                    </div>
+                    <div class="toolbar-actions">
+                        <button class="mobile-filter-btn" onclick="openFilterDrawer()">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                            </svg>
+                            Filtros
+                        </button>
+                        <div class="sort-wrapper">
+                            <label for="sortSelect">Ordenar por:</label>
+                            <div class="custom-select">
+                                <select class="sort-select" id="sortSelect" onchange="sortProducts(this.value)">
+                                    <option value="featured">Destacados</option>
+                                    <option value="price-asc">Precio: Menor a Mayor</option>
+                                    <option value="price-desc">Precio: Mayor a Menor</option>
+                                    <option value="name-asc">Nombre: A-Z</option>
+                                    <option value="name-desc">Nombre: Z-A</option>
+                                    <option value="rating">Mejor Valorados</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Product cards will be injected here -->
+                </div>
+
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M16 16s-1.5-2-4-2-4 2-4 2"/>
+                        <line x1="9" y1="9" x2="9.01" y2="9"/>
+                        <line x1="15" y1="9" x2="15.01" y2="9"/>
+                    </svg>
+                    <h3>No se encontraron productos</h3>
+                    <p>Intenta ajustar los filtros de búsqueda</p>
+                </div>
+
+                <div class="pagination" id="pagination">
+                    <button class="page-btn" disabled>
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15 18 9 12 15 6"/>
+                        </svg>
+                    </button>
+                    <button class="page-btn active">1</button>
+                    <button class="page-btn">2</button>
+                    <button class="page-btn">3</button>
+                    <button class="page-btn">4</button>
+                    <button class="page-btn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                    </button>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- Mobile Filter Drawer -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="closeFilterDrawer()"></div>
+    <div class="filter-drawer" id="filterDrawer">
+        <div class="drawer-header">
+            <h3>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;">
+                    <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+                </svg>
+                Filtros
+            </h3>
+            <button class="drawer-close" onclick="closeFilterDrawer()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="drawer-content">
+            <!-- Clone of sidebar filters for mobile -->
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="9" cy="21" r="1"/>
+                        <circle cx="20" cy="21" r="1"/>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                    </svg>
+                    Tu Carrito
+                </h2>
+                <button class="modal-close" onclick="Cart.close()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="cartItems">
+                <!-- Cart items injected here -->
+            </div>
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal">$0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Envío</span>
+                    <span style="color: var(--success);">Gratis</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total</span>
+                    <span id="cartTotal">$0</span>
+                </div>
+                <button class="checkout-btn" onclick="Cart.checkout()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="1" y="4" width="22" height="16" rx="2"/>
+                        <line x1="1" y1="10" x2="23" y2="10"/>
+                    </svg>
+                    Proceder al Pago
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+                        <path d="M20,20 L20,80 M20,50 L80,50 M80,20 L80,80"/>
+                    </svg>
+                    <span class="footer-logo-text">HomeLife</span>
+                </div>
+                <p class="footer-desc">Equipos médicos certificados INVIMA con tecnología de precisión. Más de 15 años cuidando la salud de las familias colombianas.</p>
+                <div class="footer-certs">
+                    <div class="cert-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                        </svg>
+                        INVIMA
+                    </div>
+                    <div class="cert-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                        ISO 9001
+                    </div>
+                    <div class="cert-badge">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="1" y="4" width="22" height="16" rx="2"/>
+                            <line x1="1" y1="10" x2="23" y2="10"/>
+                        </svg>
+                        PayU Secure
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Productos</h4>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Tensiómetros</a>
+                    <a href="#" class="footer-link">Oxímetros</a>
+                    <a href="#" class="footer-link">Nebulizadores</a>
+                    <a href="#" class="footer-link">Termómetros</a>
+                    <a href="#" class="footer-link">Glucómetros</a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Compañía</h4>
+                <div class="footer-links">
+                    <a href="#" class="footer-link">Sobre Nosotros</a>
+                    <a href="#" class="footer-link">Certificaciones</a>
+                    <a href="#" class="footer-link">Distribuidores</a>
+                    <a href="#" class="footer-link">Blog de Salud</a>
+                    <a href="#" class="footer-link">Contacto</a>
+                </div>
+            </div>
+
+            <div>
+                <h4 class="footer-title">Contacto</h4>
+                <div class="footer-contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>Bogotá, Colombia</span>
+                </div>
+                <div class="footer-contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/>
+                    </svg>
+                    <a href="tel:+573001234567">+57 300 123 4567</a>
+                </div>
+                <div class="footer-contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                        <polyline points="22,6 12,13 2,6"/>
+                    </svg>
+                    <a href="mailto:info@homelifecol.com">info@homelifecol.com</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 HomeLife Colombia. Todos los derechos reservados.</p>
+            <div class="footer-legal">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos y Condiciones</a>
+                <a href="#">Política de Devolución</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // PRODUCT DATA & RENDERING
+        // ==========================================
+        const products = [
+            {
+                id: 1,
+                name: "Tensiómetro Digital Automático de Brazo HEM-7120",
+                category: "Tensiómetros",
+                price: 189900,
+                originalPrice: 249900,
+                discount: 24,
+                rating: 5,
+                reviews: 128,
+                image: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=400&h=400&fit=crop",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 2,
+                name: "Oxímetro de Pulso Profesional OLED",
+                category: "Oxímetros",
+                price: 89900,
+                originalPrice: null,
+                discount: null,
+                rating: 4,
+                reviews: 89,
+                image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=400&h=400&fit=crop",
+                isNew: true,
+                inStock: true
+            },
+            {
+                id: 3,
+                name: "Nebulizador Ultrasónico Portátil",
+                category: "Nebulizadores",
+                price: 299900,
+                originalPrice: 399900,
+                discount: 25,
+                rating: 5,
+                reviews: 234,
+                image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=400&fit=crop",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 4,
+                name: "Termómetro Infrarrojo Sin Contacto",
+                category: "Termómetros",
+                price: 159900,
+                originalPrice: null,
+                discount: null,
+                rating: 4,
+                reviews: 156,
+                image: "https://images.unsplash.com/photo-1581594693702-fbdc51b2763b?w=400&h=400&fit=crop",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 5,
+                name: "Glucómetro Kit Completo con 50 Tiras",
+                category: "Glucómetros",
+                price: 129900,
+                originalPrice: 169900,
+                discount: 24,
+                rating: 5,
+                reviews: 312,
+                image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=400&h=400&fit=crop",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 6,
+                name: "Báscula Digital de Baño con Análisis Corporal",
+                category: "Básculas",
+                price: 149900,
+                originalPrice: null,
+                discount: null,
+                rating: 4,
+                reviews: 78,
+                image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&h=400&fit=crop",
+                isNew: true,
+                inStock: true
+            },
+            {
+                id: 7,
+                name: "Tensiómetro de Muñeca Automático",
+                category: "Tensiómetros",
+                price: 99900,
+                originalPrice: 139900,
+                discount: 29,
+                rating: 4,
+                reviews: 95,
+                image: "https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?w=400&h=400&fit=crop",
+                isNew: false,
+                inStock: true
+            },
+            {
+                id: 8,
+                name: "Oxímetro Pediátrico con Dibujos Animados",
+                category: "Oxímetros",
+                price: 109900,
+                originalPrice: null,
+                discount: null,
+                rating: 5,
+                reviews: 67,
+                image: "https://images.unsplash.com/photo-1576091160488-1dbcaa389c0e?w=400&h=400&fit=crop",
+                isNew: true,
+                inStock: true
+            },
+            {
+                id: 9,
+                name: "Nebulizador a Pistón de Alto Flujo",
+                category: "Nebulizadores",
+                price: 349900,
+                originalPrice: 449900,
+                discount: 22,
+                rating: 5,
+                reviews: 189,
+                image: "https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?w=400&h=400&fit=crop",
+                isNew: false,
+                inStock: true
+            }
+        ];
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('es-CO', {
+                style: 'currency',
+                currency: 'COP',
+                minimumFractionDigits: 0
+            }).format(price);
+        }
+
+        function renderProducts(productsToRender = products) {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (productsToRender.length === 0) {
+                grid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            grid.style.display = 'grid';
+            emptyState.style.display = 'none';
+            
+            grid.innerHTML = productsToRender.map(product => `
+                <article class="product-card" onmousemove="handleMouseMove(event, this)" onmouseleave="handleMouseLeave(this)">
+                    <div class="card-badges">
+                        ${product.discount ? `<span class="badge-discount">-${product.discount}%</span>` : ''}
+                        ${product.isNew ? `<span class="badge-new">Nuevo</span>` : ''}
+                    </div>
+                    
+                    <div class="card-image-wrapper">
+                        <img src="${product.image}" alt="${product.name}" class="card-image">
+                        <div class="quick-actions">
+                            <button class="quick-btn" onclick="addToCart(${product.id})" title="Agregar al carrito">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <circle cx="9" cy="21" r="1"/>
+                                    <circle cx="20" cy="21" r="1"/>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                                </svg>
+                            </button>
+                            <button class="quick-btn" onclick="viewProduct(${product.id})" title="Ver detalles">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                    <circle cx="12" cy="12" r="3"/>
+                                </svg>
+                            </button>
+                            <button class="quick-btn" onclick="toggleFavorite(${product.id})" title="Agregar a favoritos">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="card-content">
+                        <div class="card-category">${product.category}</div>
+                        <h3 class="card-title">${product.name}</h3>
+                        
+                        <div class="card-rating">
+                            <div class="stars">
+                                ${Array(5).fill(0).map((_, i) => `
+                                    <span class="star ${i < product.rating ? '' : 'empty'}">★</span>
+                                `).join('')}
+                            </div>
+                            <span class="rating-count">(${product.reviews})</span>
+                        </div>
+                        
+                        <div class="card-price">
+                            <div class="price-row">
+                                ${product.originalPrice ? `<span class="price-original">${formatPrice(product.originalPrice)}</span>` : ''}
+                                <span class="price-current">${formatPrice(product.price)}</span>
+                            </div>
+                            ${product.discount ? `<div class="price-savings">Ahorras ${formatPrice(product.originalPrice - product.price)}</div>` : ''}
+                            
+                            <button class="add-to-cart" onclick="addToCart(${product.id})">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                    <circle cx="9" cy="21" r="1"/>
+                                    <circle cx="20" cy="21" r="1"/>
+                                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                                </svg>
+                                Agregar al Carrito
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+            
+            // Update count
+            document.getElementById('productCount').textContent = productsToRender.length;
+        }
+
+        // Spotlight effect on cards
+        function handleMouseMove(e, card) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            card.style.setProperty('--mouse-x', `${x}px`);
+            card.style.setProperty('--mouse-y', `${y}px`);
+        }
+
+        function handleMouseLeave(card) {
+            card.style.setProperty('--mouse-x', '50%');
+            card.style.setProperty('--mouse-y', '50%');
+        }
+
+        // ==========================================
+        // CART FUNCTIONALITY
+        // ==========================================
+        const Cart = {
+            items: [],
+            
+            add(productId) {
+                const product = products.find(p => p.id === productId);
+                if (!product) return;
+                
+                const existingItem = this.items.find(item => item.id === productId);
+                if (existingItem) {
+                    existingItem.quantity++;
+                } else {
+                    this.items.push({ ...product, quantity: 1 });
+                }
+                
+                this.updateUI();
+                this.open();
+            },
+            
+            remove(productId) {
+                this.items = this.items.filter(item => item.id !== productId);
+                this.updateUI();
+            },
+            
+            updateQuantity(productId, delta) {
+                const item = this.items.find(item => item.id === productId);
+                if (item) {
+                    item.quantity += delta;
+                    if (item.quantity <= 0) {
+                        this.remove(productId);
+                    } else {
+                        this.updateUI();
+                    }
+                }
+            },
+            
+            updateUI() {
+                const count = this.items.reduce((sum, item) => sum + item.quantity, 0);
+                document.getElementById('cartCount').textContent = count;
+                
+                const container = document.getElementById('cartItems');
+                if (this.items.length === 0) {
+                    container.innerHTML = `
+                        <div style="text-align: center; padding: 40px; color: var(--text-muted);">
+                            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" style="margin-bottom: 16px; opacity: 0.3;">
+                                <circle cx="9" cy="21" r="1"/>
+                                <circle cx="20" cy="21" r="1"/>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                            </svg>
+                            <p>Tu carrito está vacío</p>
+                        </div>
+                    `;
+                    document.getElementById('cartSubtotal').textContent = '$0';
+                    document.getElementById('cartTotal').textContent = '$0';
+                    return;
+                }
+                
+                container.innerHTML = this.items.map(item => `
+                    <div class="cart-item">
+                        <div class="cart-item-image">
+                            <img src="${item.image}" alt="${item.name}">
+                        </div>
+                        <div class="cart-item-details">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${formatPrice(item.price)}</div>
+                            <div class="cart-item-actions">
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="Cart.updateQuantity(${item.id}, -1)">−</button>
+                                    <span class="qty-value">${item.quantity}</span>
+                                    <button class="qty-btn" onclick="Cart.updateQuantity(${item.id}, 1)">+</button>
+                                </div>
+                                <button class="remove-btn" onclick="Cart.remove(${item.id})">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polyline points="3 6 5 6 21 6"/>
+                                        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+                
+                const subtotal = this.items.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+                document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+                document.getElementById('cartTotal').textContent = formatPrice(subtotal);
+            },
+            
+            open() {
+                document.getElementById('cartModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            },
+            
+            close() {
+                document.getElementById('cartModal').classList.remove('active');
+                document.body.style.overflow = '';
+            },
+            
+            checkout() {
+                alert('Procediendo al checkout...');
+            }
+        };
+
+        function addToCart(productId) {
+            Cart.add(productId);
+        }
+
+        // ==========================================
+        // VIEW PRODUCT - CORREGIDO
+        // ==========================================
+        function viewProduct(productId) {
+            // Redirige a la página de detalle del producto con el ID como parámetro
+            window.location.href = `producto-detalle.html?id=${productId}`;
+        }
+
+        // ==========================================
+        // UI INTERACTIONS
+        // ==========================================
+        function toggleLang() {
+            document.getElementById('langDropdown').classList.toggle('active');
+        }
+
+        function performSearch() {
+            const query = document.getElementById('searchInput').value;
+            if (query) {
+                console.log('Buscando:', query);
+                // Implement search logic
+            }
+        }
+
+        function openFilterDrawer() {
+            document.getElementById('filterDrawer').classList.add('active');
+            document.getElementById('drawerOverlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeFilterDrawer() {
+            document.getElementById('filterDrawer').classList.remove('active');
+            document.getElementById('drawerOverlay').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function sortProducts(value) {
+            console.log('Ordenar por:', value);
+            // Implement sorting logic
+        }
+
+        function applyPriceFilter() {
+            const min = document.getElementById('priceMin').value;
+            const max = document.getElementById('priceMax').value;
+            console.log('Filtrar precio:', min, '-', max);
+        }
+
+        function clearAllFilters() {
+            document.querySelectorAll('.custom-checkbox').forEach(cb => cb.classList.remove('checked'));
+            document.querySelectorAll('.custom-checkbox').item(0).classList.add('checked');
+            document.getElementById('priceMin').value = '';
+            document.getElementById('priceMax').value = '';
+        }
+
+        function toggleFavorite(id) {
+            console.log('Toggle favorito:', id);
+        }
+
+        // Checkbox interactions
+        document.querySelectorAll('.checkbox-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                if (e.target.tagName === 'INPUT') return;
+                
+                const checkbox = this.querySelector('.custom-checkbox');
+                const isAllCategories = this.querySelector('.checkbox-text').textContent.includes('Todas');
+                
+                if (isAllCategories) {
+                    document.querySelectorAll('.custom-checkbox').forEach(cb => cb.classList.remove('checked'));
+                    checkbox.classList.add('checked');
+                } else {
+                    document.querySelectorAll('.custom-checkbox').item(0).classList.remove('checked');
+                    checkbox.classList.toggle('checked');
+                }
+            });
+        });
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.lang-selector')) {
+                document.getElementById('langDropdown').classList.remove('active');
+            }
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('.site-header');
+            if (window.scrollY > 50) {
+                header.style.background = 'rgba(5, 10, 20, 0.95)';
+            } else {
+                header.style.background = '';
+            }
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+        });
+    </script>
+</body>
+</html>
